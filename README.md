@@ -31,3 +31,10 @@ Don't hate me for using AI, because I'm not familiar with Geode development in t
 ## Testers 
 - LightningXSpirit
 - Bloomitex
+
+## Contact Me
+**Contact me if you have any issues, bugs, or just suggestions.**
+
+- YouTube: [@zViolet0](https://www.youtube.com/@zViolet0)
+- GitHub: [zViolet0](https://github.com/zViolet0)
+- Discord: `zviolet0`
