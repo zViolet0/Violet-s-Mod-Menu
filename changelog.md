@@ -1,5 +1,12 @@
 # Violet's Mod Menu Changelog
 
+## 2.3.1
+
+**Really sorry for the long wait!**
+
+- Ported to Geode v6.1.0.
+- Bug fixes!
+
 ## 2.3.0
 
 - Full Android support!

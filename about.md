@@ -4,10 +4,6 @@ A simple  *personalized*  mod menu, made for  **zViolet0**.
 
 Contains all the essentials, like  **Noclip**,  **Speedhack**, etc.
 
-~~This mod is not publicly available. This mod is only available to whom I trust, and can hold this mod without sharing it without my permission.~~
-
-It's public now! Hooray!
-
 ## How to use
 
 Windows:
@@ -18,7 +14,10 @@ Press the    `Menu Button`, then the menu will pop up.
 
 ## Compatibility
 
-This mod only supports GD Ver. 2.2091 and Geode 6.0.0 alpha.1.
+- Geometry Dash 2.2091 is needed.
+- You need [Geode v6.1.0](https://github.com/geode-sdk/geode/releases/tag/v6.1.0) to use this mod.
+
+> Note: From v2.3.0 and lower, it needs [Geode v6.0.0-alpha.1](https://github.com/geode-sdk/geode/releases/tag/v6.0.0-alpha.1).
 
 ## Credits
 
@@ -31,3 +30,10 @@ Don't hate me for using AI, because I'm not familiar with Geode development in t
 ## Testers 
 - LightningXSpirit
 - Bloomitex
+
+## Contact Me
+**Contact me if you have any issues, bugs, or just suggestions.**
+
+- YouTube: [@zViolet0](https://www.youtube.com/@zViolet0)
+- GitHub: [zViolet0](https://github.com/zViolet0)
+- Discord: `zviolet0`
