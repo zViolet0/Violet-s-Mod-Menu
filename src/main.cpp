@@ -842,11 +842,7 @@ public:
         return nullptr;
     }
 
-    $on_game(TexturesLoaded) {
-        FloatingButton::ensure();
-    }
-
-    // Creates the button once; the overlay keeps it alive across scene changes
+    // Adds the button to the overlay if it isn't there already
     static void ensure() {
         auto overlay = OverlayManager::get();
         if (overlay->getChildByID("floating-button"_spr)) return;
@@ -856,7 +852,12 @@ public:
             overlay->addChild(btn, 9999);
         }
     }
-};
+}; 
+
+// Re-adds the button after textures reload (the overlay clears itself then)
+$on_game(TexturesLoaded) {
+    FloatingButton::ensure();
+}
 
 class $modify(HackMobileMenuLayer, MenuLayer) {
     bool init() {
@@ -1675,7 +1676,7 @@ class $modify(HackPlayLayer, PlayLayer) {
             m_uiLayer->addChild(overlay, 100);
         }
 
-        #ifdef GEODE_IS MOBILE
+        #ifdef GEODE_IS_MOBILE
         if (auto stepBtn = FrameStepButton::create()) {
             m_uiLayer->addChild(stepBtn, 100);
         }
