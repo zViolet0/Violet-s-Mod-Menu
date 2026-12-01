@@ -660,11 +660,14 @@ class $modify(HackBaseGameLayer, GJBaseGameLayer) {
             // The bot is driving: ignore real presses, but always let releases through
             if (hackOn("bot-replay") && down) return;
             if (hackOn("bot-record")) {
-                // The third parameter is really "player 2". In single-player levels it only
-                // shows up as respawn noise, so only record it when the level is two-player.
-                if (isTwoPlayerLevel(PlayLayer::get()) || !isPlayer1) {
+                #ifdef GEODE_IS_MOBILE
+                    // Touch inputs may carry a different flag than keyboard ones, so keep everything
                     g_actions.push_back({g_frame, down, button, isPlayer1});
-                }
+                #else
+                    if (isTwoPlayerLevel(PlayLayer::get()) || !isPlayer1) {
+                        g_actions.push_back({g_frame, down, button, isPlayer1});
+                    } 
+                #endif
             }
         }
 
