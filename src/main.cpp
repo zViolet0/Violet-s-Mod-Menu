@@ -1129,6 +1129,8 @@ protected:
         m_mainLayer->addChildAtPosition(m_info, Anchor::Top, ccp(0.f, -40.f));
 
         m_scroll = ScrollLayer::create(CCSize{LIST_W, LIST_H});
+        m_scroll->ignoreAnchorPointForPosition(false);
+        m_scroll->setAnchorPoint(ccp(0.f, 0.f));
         m_scroll->setPosition(ccp((m_size.width - LIST_W) / 2.f, 95.f));
         m_mainLayer->addChild(m_scroll);
 
