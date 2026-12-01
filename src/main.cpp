@@ -1167,6 +1167,16 @@ protected:
             addBtn(row[i].text, row[i].handler, x, 32.f, 0, scale);
         }
 
+        // Let the content layer stack the rows and size itself
+        m_scroll->m_contentLayer->setLayout(
+            ColumnLayout::create()
+                ->setAxisReverse(true)
+                ->setAxisAlignment(AxisAlignment::End)
+                ->setAutoGrowAxis(LIST_H)
+                ->setAutoScale(false)
+                ->setGap(0.f)
+        );
+
         this->buildList();
         m_scroll->moveToTop();
         this->updateFrameLabel();
@@ -1188,26 +1198,23 @@ protected:
         auto content = m_scroll->m_contentLayer;
         content->removeAllChildren();
 
-        float height = std::max(LIST_H, m_actions.size() * ROW_H + 10.f);
-        content->setContentSize(CCSize{LIST_W, height});
-
-        auto menu = CCMenu::create();
-        menu->setPosition(ccp(0.f, 0.f));
-        content->addChild(menu, 1);
-
         for (size_t i = 0; i < m_actions.size(); i++) {
             auto const& a = m_actions[i];
-            float y = height - 16.f - i * ROW_H;
             bool selected = static_cast<int>(i) == m_selected;
+
+            // Each row is its own small menu, so the layout can stack them
+            auto row = CCMenu::create();
+            row->setContentSize(CCSize{LIST_W, ROW_H});
+            row->ignoreAnchorPointForPosition(false);
+            row->setAnchorPoint(ccp(0.5f, 0.5f));
 
             if (selected) {
                 auto highlight = CCLayerColor::create(
                     ccColor4B{255, 255, 255, 45}, LIST_W - 8.f, ROW_H - 2.f);
-                highlight->setPosition(ccp(4.f, y - (ROW_H - 2.f) / 2.f));
-                content->addChild(highlight, 0);
+                highlight->setPosition(ccp(4.f, 1.f));
+                row->addChild(highlight, -1);
             }
 
-            // The flag is true for player 2 (swap these two strings if your labels come out reversed)
             std::string who = m_twoPlayer ? (a.player1 ? "P1 " : "P2 ") : "";
             auto label = CCLabelBMFont::create(
                 fmt::format("{}{} at Frame {}", who, a.down ? "Click" : "Release", a.frame).c_str(),
@@ -1218,18 +1225,21 @@ protected:
 
             auto btn = CCMenuItemSpriteExtra::create(label, this, menu_selector(BotEditor::onSelect));
             btn->setTag(static_cast<int>(i));
-            btn->setPosition(ccp(LIST_W / 2.f, y));
-            menu->addChild(btn);
+            btn->setPosition(ccp(LIST_W / 2.f, ROW_H / 2.f));
+            row->addChild(btn);
+
+            content->addChild(row);
         }
 
+        content->updateLayout();
         handleTouchPriority(this);
     }
 
     void scrollToSelected() {
         if (m_selected < 0) return;
         auto content = m_scroll->m_contentLayer;
-        float height = content->getContentSize().height;
-        float rowY = height - 16.f - m_selected * ROW_H;
+        float height = std::max(content->getContentSize().height, LIST_H);
+        float rowY = height - ROW_H / 2.f - m_selected * ROW_H;
         float y = std::clamp(LIST_H / 2.f - rowY, LIST_H - height, 0.f);
         content->setPositionY(y);
     }
