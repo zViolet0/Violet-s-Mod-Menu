@@ -649,6 +649,9 @@ class $modify(HackBaseGameLayer, GJBaseGameLayer) {
 
     void handleButton(bool down, int button, bool isPlayer1) {
         bool inLevel = static_cast<GJBaseGameLayer*>(this) == PlayLayer::get();
+        log::info("btn: down={} button={} flag={} injected={} inLevel={} frame={} rec={} play={}",
+            down, button, isPlayer1, g_injecting, inLevel, g_frame,
+            hackOn("bot-record"), hackOn("bot-replay"));
 
         // CPS: while replaying, clicks are counted where the bot fires them (in processCommands)
         if (inLevel && down && !hackOn("bot-replay")) countClick();
@@ -839,13 +842,18 @@ public:
         return nullptr;
     }
 
+    $on_game(TexturesLoaded) {
+        FloatingButton::ensure();
+    }
+
     // Creates the button once; the overlay keeps it alive across scene changes
     static void ensure() {
-        static bool created = false;
-        if (created) return;
+        auto overlay = OverlayManager::get();
+        if (overlay->getChildByID("floating-button"_spr)) return;
+
         if (auto btn = FloatingButton::create()) {
-            OverlayManager::get()->addChild(btn, 9999);
-            created = true;
+            btn->setID("floating-button"_spr);
+            overlay->addChild(btn, 9999);
         }
     }
 };
