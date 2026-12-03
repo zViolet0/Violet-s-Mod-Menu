@@ -1,5 +1,9 @@
 # Violet's Mod Menu Changelog
 
+## 2.3.2
+
+- Bug fixes.
+
 ## 2.3.1
 
 **Really sorry for the long wait!**
