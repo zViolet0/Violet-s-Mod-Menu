@@ -659,16 +659,7 @@ class $modify(HackBaseGameLayer, GJBaseGameLayer) {
         if (inLevel && !g_injecting) {
             // The bot is driving: ignore real presses, but always let releases through
             if (hackOn("bot-replay") && down) return;
-            if (hackOn("bot-record")) {
-                #ifdef GEODE_IS_MOBILE
-                    // Touch inputs may carry a different flag than keyboard ones, so keep everything
-                    g_actions.push_back({g_frame, down, button, isPlayer1});
-                #else
-                    if (isTwoPlayerLevel(PlayLayer::get()) || !isPlayer1) {
-                        g_actions.push_back({g_frame, down, button, isPlayer1});
-                    } 
-                #endif
-            }
+            if (hackOn("bot-record")) g_actions.push_back({g_frame, down, button, isPlayer1});
         }
 
         GJBaseGameLayer::handleButton(down, button, isPlayer1);
@@ -1512,6 +1503,11 @@ class $modify(HackPlayLayer, PlayLayer) {
 
     void levelComplete() {
         if (hackOn("bot-record") && !hackOn("bot-replay")) {
+            if (g_actions.empty())
+            {
+                Notification::create("Recording had no inputs, so nothing was saved",
+                                     NotificationIcon::Warning)->show();
+            } else {
             Mod::get()->setSavedValue<std::string>(replayKey(m_level), serializeActions());
             Mod::get()->setSavedValue<std::string>(fixKey(m_level), serializeFixes());
             g_lastReplayName = std::string(m_level->m_levelName);
@@ -1524,6 +1520,7 @@ class $modify(HackPlayLayer, PlayLayer) {
                                             isTwoPlayerLevel(this));
             log::info("Replay info: tps={} version={}", meta.tps, meta.version);
             log::info("Replay saved: {} inputs, {} frames", g_actions.size(), g_frame);
+            }
         }
 
         // A run from a startpos (not position 0) never counts, like a real startpos run
